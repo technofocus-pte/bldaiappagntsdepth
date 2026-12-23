@@ -60,7 +60,7 @@ In this exercise, you will establish the foundational setup required to begin wo
 
     - Subscription - keep the default subscription
 
-    - Resource group - **@lab.CloudResourceGroup(AgenticAI).Name**
+    - Resource group - **@lab.CloudResourceGroup(ResourceGroup1).Name**
 
     - Name - +++Contoso-Travel@lab.LabInstance.Id+++
 
