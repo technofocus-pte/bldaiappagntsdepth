@@ -34,8 +34,83 @@ In modern AI-driven applications, managing multiple AI agents, ensuring their re
 ## Exercise 1: Foundry Project Environment Setup and Configuration
 
 In this exercise, you will establish the foundational setup required to begin working with AI agents in Microsoft Foundry. The focus is on creating a project environment, configuring essential resources, and understanding the basic workflow of agent development. You will create a Foundry project, define an AI agent, and enable monitoring using Azure Application Insights. Additionally, you will explore how to test agent prompts, analyze responses, and review evaluation metrics. This exercise provides the necessary groundwork for building, monitoring, and governing AI agents effectively.
+### Task 1: Create the Microsoft Foundry resource
 
-### Task 1: Create an AI Agent
+1. Open a browser and sign in to the Azure portal at +++https://portal.azure.com/+++ with your credentials.
+
+    - Username - +++@lab.CloudPortalCredential(User1).Username+++
+
+    - Password - +++@lab.CloudPortalCredential(User1).AccessToken+++
+
+1. On the Azure portal home page, under **Azure services**, select **Foundry**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A1.png)
+
+    >[!Tip] If **Foundry** is not shown on the home page, enter +++Microsoft Foundry+++ in the portal search bar and select **Microsoft Foundry**.
+
+1. In the left navigation pane, expand **Use with Foundry**, and then select **Foundry**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A2.png)
+
+1. Select **+ Create**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A3.png)
+
+1. On the **Basics** tab, enter the following details:
+
+    - Subscription - keep the default subscription
+
+    - Resource group - **@lab.CloudResourceGroup(AgenticAI).Name**
+
+    - Name - +++Contoso-Travel@lab.LabInstance.Id+++
+
+    - Region - **(US) East US 2**
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A4.png)
+
+    >[!Note] The Foundry resource name must be unique. If you see *The name is already in use*, add a few more characters to it (for example, **Contoso-Travel1**).
+
+1. Scroll down to **Your first project**. In the **Default project name** box, enter +++Contoso-Travel-@lab.LabInstance.Id+++, and then select **Next**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A5.png)
+
+    >[!Note] When you create a Foundry resource, a default project is also created. The default project has more capabilities than projects that you create later.
+
+1. On the **Storage** tab, under **Credential storage and application logging**, select **Select Application Insights**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A6.png)
+
+    >[!Note] Application Insights collects the traces, logs, and performance data from the apps and agents in this Foundry resource. The settings on this tab become the default for every project created under this Foundry resource.
+
+1. In the **Select Application Insights** pane, select **Create new**. In the **Name** box, enter +++Contoso-Travel+++, and then select **Create**.
+
+1. Select **Add**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A7.png)
+
+1. Verify that **Contoso-Travel** is shown under **Application Insights**, and then select **Review + create**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A8.png)
+
+    >[!Note] You can leave **Key Vault** empty. In the basic configuration, credentials are stored directly on the Foundry resource.
+
+1. Review the settings, and then select **Create**.
+
+1. Wait for the deployment to complete. The **Deployment details** list shows the Foundry resource and the **Contoso-Travel** Application Insights resource. This takes about **2-5 minutes**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A9.png)
+
+1. When you see **Your deployment is complete**, select **Go to resource**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A10.png)
+
+1. On the Foundry resource **Overview** page, verify that the **API Kind** is **AIServices**, the **Location** is **eastus2**, and the **Status** is **Succeeded**. Then select **Go to Foundry portal**.
+
+    ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/A11.png)
+
+    >[!Note] The Foundry portal opens in a new browser tab. Keep the Azure portal tab open; you will return to it in later exercises.
+
+### Task 2: Create an AI Agent
 
 In this task, you will create your first AI agent within the Foundry environment. The agent will act as a travel assistant designed to help users plan trips and provide relevant recommendations. You will define the agent’s identity, deploy it, and test its functionality using the playground interface.
 
@@ -64,7 +139,7 @@ In this task, you will create your first AI agent within the Foundry environment
     >[!Note] This will take a few minutes to complete.
 
 
-### Task 2: Configure Application Insights Access for Microsoft Foundry Traces
+### Task 3: Configure Application Insights Access for Microsoft Foundry Traces
 
 This task focuses on enabling observability for your AI solution. By creating an Application Insights resource, you will be able to monitor agent activity, collect telemetry data, and analyze system performance. This is a critical step in understanding how your agent behaves in real time and identifying potential issues.
 
@@ -103,7 +178,7 @@ This task focuses on enabling observability for your AI solution. By creating an
     ![](https://raw.githubusercontent.com/technofocus-pte/bldaiappagntsdepth/refs/heads/main/Cloudslice/Labguides/Lab%2005/media/image13.png)
 
 
-### Task 3: Test the Agent Prompt
+### Task 4: Test the Agent Prompt
 
 In this task, you will refine and test your agent’s behavior using prompt engineering. You will define clear instructions for the agent, execute sample queries, and evaluate the responses. This helps ensure that the agent provides accurate, relevant, and user-friendly outputs while adhering to its intended role.
 
